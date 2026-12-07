@@ -135,3 +135,25 @@ document.querySelectorAll('[data-ct]').forEach(function (f) {
     f.querySelector('button[type=submit]').disabled = true;
   });
 });
+
+/* Collega-slider: bladeren per pagina, geen scrollbalk */
+document.querySelectorAll('[data-slider]').forEach(function (box) {
+  var items = Array.from(box.children), page = 0;
+  var nav = box.nextElementSibling, prev = nav.querySelector('[data-prev]'), next = nav.querySelector('[data-next]');
+  function per() { return getComputedStyle(box).gridTemplateColumns.split(' ').length; }
+  function show() {
+    var n = per(), pages = Math.ceil(items.length / n);
+    if (page > pages - 1) page = pages - 1;
+    items.forEach(function (it, i) { it.hidden = Math.floor(i / n) !== page; });
+    prev.disabled = page === 0; next.disabled = page >= pages - 1;
+  }
+  prev.addEventListener('click', function () { page--; show(); });
+  next.addEventListener('click', function () { page++; show(); });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -40 && !next.disabled) { page++; show(); } else if (dx > 40 && !prev.disabled) { page--; show(); }
+  });
+  addEventListener('resize', show); show();
+});

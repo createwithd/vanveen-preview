@@ -499,6 +499,83 @@ html,body{overflow-x:clip}
 @media (max-width:1000px){.pp-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.pg-hero,.story-in,.visit-in,.ct-in{grid-template-columns:1fr;gap:32px}.pg-hero{min-height:0}.hall-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.hall-grid{grid-template-columns:1fr}.vac-list li{flex-direction:column;align-items:flex-start}.story-stats dt{font-size:44px}.pp-grid{gap:20px}.pp strong{font-size:20px}.ct-form{padding:22px}}
+
+.oo-hero{background:var(--bg2);padding:56px 0 64px}
+.oo-hero h1{font-size:clamp(38px,5.2vw,72px);line-height:1.02;margin-bottom:22px}
+.oo-sub{font-size:19px;max-width:620px;margin-bottom:26px}
+.oo-hero .oo-btns{margin-bottom:36px}
+.oo-hero-pic{margin:12px 0 0;aspect-ratio:21/9;overflow:hidden;border-bottom:6px solid var(--accent)}
+.oo-hero-pic img{width:100%;height:100%;object-fit:cover}
+.oo-btns{display:flex;gap:12px;flex-wrap:wrap}
+.oo-sec{padding:96px 0;background:#fff}
+.oo-sec h2,.oo-h2{font-size:clamp(30px,3.4vw,44px)}
+.oo-h2{margin-bottom:36px}
+.oo-split{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+.oo-txt p{font-size:18px;margin-bottom:14px}
+.oo-stats{background:var(--accent);color:#111;padding:56px 0}
+.oo-stats dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0}
+.oo-stats dt{font-size:clamp(40px,4.4vw,60px);font-weight:700;line-height:1}
+.oo-stats dd{margin:8px 0 0;font-weight:500;max-width:240px}
+.oo-media{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.oo-media>*{min-width:0}
+.oo-media--rev{grid-template-columns:1fr 1.2fr}
+.oo-media h2{margin-bottom:18px}
+.oo-yt{margin-top:0}
+.oo-q{font-size:20px;font-weight:600;margin-bottom:16px}
+.oo-muted{font-size:17px;color:#555}
+.oo-dark{background:#111;color:#f4f4f1}
+.oo-dark .oo-muted{color:#b9b9b2;margin-top:24px}
+.oo-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.oo-head p{font-size:17px;opacity:.85}
+.oo-head a{font-weight:600;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.oo-team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.oo-p{margin:0}
+.oo-p img,.oo-ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.oo-ph{display:grid;place-items:center;background:#2a2a2a;color:#888;font-size:15px}
+.oo-p figcaption{padding-top:14px}
+.oo-p strong{display:block;font-size:21px;font-weight:600}
+.oo-p span{display:block;font-size:14px;opacity:.7;margin:2px 0 8px}
+.oo-p q{display:block;font-size:16px;line-height:1.45;quotes:none}
+.oo-p q::before{content:'"'}.oo-p q::after{content:'"'}
+.oo-dark .oo-p strong{color:#fff}
+.oo-hal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.oo-hal figure,.oo-work figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.oo-hal img,.oo-work img{width:100%;height:100%;object-fit:cover}
+.oo-work{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.oo-visit{background:var(--accent);color:#111;padding:72px 0}
+.oo-visit-in{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.oo-visit--row{grid-template-columns:1.4fr auto}
+.oo-visit h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:12px}
+.oo-visit p{font-size:18px;margin-bottom:24px;max-width:560px}
+.oo-visit--row p{margin-bottom:0}
+.oo-card{background:#111;color:#f4f4f1;padding:30px;margin:0;display:grid;gap:16px}
+.oo-card dt{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#b9b9b2}
+.oo-card dd{margin:2px 0 0;font-size:17px;font-weight:500}
+.oo-card a{text-decoration:none}.oo-card a:hover{color:var(--accent)}
+.oo-vidph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+.oo-vidph img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.oo-vidph em{position:absolute;left:16px;bottom:14px;color:#fff;font-style:normal;font-size:14px}
+.oo-nav{display:flex;align-items:center;gap:10px;margin-top:24px}
+.oo-nav button{width:44px;height:44px;display:grid;place-items:center;border:2px solid #111;background:#fff}
+.oo-nav button[data-next]{background:var(--accent);border-color:var(--accent)}
+.oo-nav button:disabled{opacity:.35;cursor:default}
+.oo-nav span{font-size:14px;color:#666;margin-left:6px}
+.oo-quote{background:var(--bg2);padding:72px 0}
+.oo-quote .wrap{display:flex;gap:28px}
+.oo-quote span{font-size:110px;line-height:.8;color:var(--accent);font-weight:700}
+.oo-quote blockquote{margin:0;font-size:clamp(22px,2.6vw,32px);font-weight:500;line-height:1.35}
+.oo-quote cite{display:block;font-style:normal;font-size:16px;margin-top:16px}
+.oo-exp{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.oo-exp li{border-top:4px solid #111;padding-top:18px}
+.oo-exp li:last-child{border-color:var(--accent)}
+.oo-exp h3{font-size:19px;margin-bottom:8px}.oo-exp p{color:#555;font-size:16px}
+.oo-vac{list-style:none;padding:0;margin:0;border-top:1px solid #333}
+.oo-vac li{display:grid;grid-template-columns:1.4fr 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid #333}
+.oo-vac strong{font-size:20px;font-weight:600}.oo-vac span{color:#b9b9b2}
+.oo-vac a{color:var(--accent);font-weight:600;text-decoration:none}.oo-vac a:hover{text-decoration:underline}
+@media (max-width:1000px){.oo-team,.oo-work{grid-template-columns:repeat(2,1fr)}.oo-exp{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.oo-split,.oo-media,.oo-media--rev,.oo-head,.oo-visit-in,.oo-visit--row{grid-template-columns:1fr;gap:28px}.oo-stats dl{grid-template-columns:1fr 1fr}.oo-hero-pic{aspect-ratio:4/3}.oo-media--rev .oo-vidph{order:-1}}
+@media (max-width:600px){.oo-sec{padding:68px 0}.oo-hal{grid-template-columns:1fr}.oo-exp{grid-template-columns:1fr}.oo-vac li{grid-template-columns:1fr;gap:4px}.oo-quote .wrap{flex-direction:column;gap:0}.oo-quote span{font-size:80px}}
 </style>
 </head>
 <body class="v-a v-a3">
@@ -514,44 +591,44 @@ html,body{overflow-x:clip}
   <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-label="Menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </div></header>
 <main id="main">
-
-<section class="pg-hero">
-  <div class="pg-hero-txt">
-    <nav class="crumbs" aria-label="Kruimelpad"><a href="home-a3.html">Home</a><span>/</span><span>Werken bij</span></nav>
-    <p class="kicker">Werken bij Van Veen</p><h1>Geen lopende band. Elke opdracht is anders.</h1><p class="sub">Werk met je handen aan echte producten, in een familiebedrijf waar iedereen elkaar helpt. Ervaren vakman of BBL-leerling: kom kennismaken.</p><div class="a3-hero-btns"><a href="#vacatures" class="btn btn-primary">Bekijk vacatures <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="tel:+31570202396" class="btn btn-outline"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 0570 202 396</a></div>
+<section class="oo-hero"><div class="wrap">
+  <h1>Geen lopende band.<br>Elke opdracht is anders.</h1>
+  <p class="oo-sub">Een familiebedrijf in Deventer, al 50 jaar. Je ziet hier van tekening tot plaatsing wat je maakt, met collega's die je bij naam kent.</p>
+  <div class="oo-btns"><a href="#vacatures" class="btn btn-primary">Bekijk de vacatures</a><a href="over-ons-a3.html#team" class="btn btn-outline">Maak kennis met het team</a></div>
+  <figure class="oo-hero-pic"><img src="assets/img/vv-8683.jpg" alt="Drie collega's van Van Veen op een bank in de hal" fetchpriority="high"></figure>
+</div></section>
+<section class="oo-sec"><div class="wrap oo-media oo-media--rev">
+  <div>
+    <h2>Zo gaat het bij ons.</h2>
+    <p class="oo-muted">Bij Van Veen sta je niet aan de lopende band. Je krijgt een tekening en daar ga je samen met je collega's mee aan de slag. Dat kan een laadpaal zijn, of een hek, of iets wat we nog nooit gemaakt hebben. Collega's die er al jaren werken laten je zien hoe zij het aanpakken, en soms kom jij met een idee waar zij nog niet aan gedacht hadden.</p>
   </div>
-  <div class="pg-hero-pic"><img style="object-position:50% 50%" src="assets/img/vv-8683.jpg" alt="Drie collega's aan de werkbank" fetchpriority="high"></div>
-</section>
-<section class="sec story"><div class="wrap story-in">
-  <div data-reveal>
-    <p class="kicker">Zo gaat het bij ons</p><h2>Een hele order, van A tot Z</h2>
-    <p>Bij Van Veen werk je niet aan één stapje van een product. Je krijgt een order, en die maak je af. Snijden, zetten, lassen, afwerken: je ziet het product groeien.</p>
-    <p>We zijn met zo'n tien collega's. Er is ruimte om te leren, ook via een BBL-opleiding. En als het druk is, helpen we elkaar.</p>
-  </div>
-  <figure class="pp pp--wide" data-reveal><img src="assets/img/vv-8577.jpg" alt="Wilco, hoofd binnendienst" loading="lazy" decoding="async"><figcaption><strong>Wilco</strong><span>Hoofd binnendienst, 15 jaar</span><blockquote>"Iedereen helpt elkaar. Er is geen strijd, iedereen is gelijk."</blockquote></figcaption></figure>
+  <div class="oo-vidph"><img src="assets/img/vv-8625.jpg" alt="" loading="lazy" decoding="async"><span class="yt-btn"><svg class="i" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><em>[Vacaturevideo, 60 tot 90 seconden]</em></div>
 </div></section>
-<section class="sec hall"><div class="wrap">
-  <div class="sec-head"><p class="kicker">In de werkplaats</p><h2>Hier ga je aan de slag</h2></div>
-  <div class="hall-grid hall-grid--plain"><figure data-reveal><img src="assets/img/vv-8643.jpg" alt="Aan de kantbank" loading="lazy" decoding="async"></figure><figure data-reveal><img src="assets/img/vv-8723.jpg" alt="Lassen aan de lastafel" loading="lazy" decoding="async"></figure><figure data-reveal><img src="assets/img/vv-8660.jpg" alt="Samenbouwen" loading="lazy" decoding="async"></figure><figure data-reveal><img src="assets/img/vv-8735.jpg" alt="Slijpen en afwerken" loading="lazy" decoding="async"></figure><figure data-reveal><img src="assets/img/vv-8612.jpg" alt="Monteren" loading="lazy" decoding="async"></figure><figure data-reveal><img src="assets/img/site-086.jpg" alt="Lassen met vonken" loading="lazy" decoding="async"></figure></div>
+<section class="oo-sec oo-dark"><div class="wrap">
+  <div class="oo-head"><h2>In de werkplaats</h2><p>Kanten, lassen, slijpen, monteren. Gewoon een dag bij Van Veen.</p></div>
+  <div class="oo-work"><figure><img src="assets/img/vv-8636.jpg" alt="Kanten op de kantbank" loading="lazy" decoding="async"></figure><figure><img src="assets/img/vv-8612.jpg" alt="Monteren" loading="lazy" decoding="async"></figure><figure><img src="assets/img/vv-8719.jpg" alt="De lastafel" loading="lazy" decoding="async"></figure><figure><img src="assets/img/vv-8723.jpg" alt="Lassen" loading="lazy" decoding="async"></figure><figure><img src="assets/img/vv-8643.jpg" alt="Aan de kantbank" loading="lazy" decoding="async"></figure><figure><img src="assets/img/vv-8732.jpg" alt="Machine in de hal" loading="lazy" decoding="async"></figure></div>
 </div></section>
-<section class="sec people"><div class="wrap">
-  <div class="sec-head"><p class="kicker">Je nieuwe collega's</p><h2>Zij gingen je voor</h2></div>
-  <div class="pp-grid"><figure class="pp" data-reveal><img src="assets/img/vv-8569.jpg" alt="Laurena, Werkvoorbereider en tekenaar" loading="lazy" decoding="async"><figcaption><strong>Laurena</strong><span>Werkvoorbereider en tekenaar</span><blockquote>"Het is hier best druk, maar die druk voel je niet."</blockquote></figcaption></figure><figure class="pp" data-reveal><img src="assets/img/vv-8430.jpg" alt="Carla, Constructiebankwerker, 28 jaar" loading="lazy" decoding="async"><figcaption><strong>Carla</strong><span>Constructiebankwerker, 28 jaar</span><blockquote>"Er gaat nu veel automatisch, maar lassen blijft handwerk."</blockquote></figcaption></figure><figure class="pp" data-reveal><img src="assets/img/vv-8516.jpg" alt="Mehdi, Een half jaar bij Van Veen" loading="lazy" decoding="async"><figcaption><strong>Mehdi</strong><span>Een half jaar bij Van Veen</span><blockquote>"Hier krijg je een hele order en die maak je van A tot Z."</blockquote></figcaption></figure><figure class="pp" data-reveal><img src="assets/img/vv-8377.jpg" alt="Amrit, BBL-leerling, 1 jaar" loading="lazy" decoding="async"><figcaption><strong>Amrit</strong><span>BBL-leerling, 1 jaar</span><blockquote>"Ik wilde gewoon iets doen met mijn handen. Iets met toekomstperspectief."</blockquote></figcaption></figure></div>
+<section class="oo-sec"><div class="wrap">
+  <div class="oo-head"><h2>Je nieuwe collega's</h2><p>Vakmensen, kantoor en leerlingen, onder één dak. <a href="over-ons-a3.html#team">Maak kennis met het hele team</a></p></div>
+  <div class="oo-team oo-slide" data-slider><figure class="oo-p"><img src="assets/img/vv-8377.jpg" alt="Amrit" loading="lazy" decoding="async"><figcaption><strong>Amrit</strong><span>BBL-leerling · 1 jaar bij Van Veen</span><q>Ik wilde gewoon iets doen met mijn handen. Iets met toekomstperspectief.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8403.jpg" alt="Delano" loading="lazy" decoding="async"><figcaption><strong>Delano</strong><span>BBL-leerling · 1 jaar bij Van Veen</span><q>Bij het lassen komt al het voorbereidende werk samen. Heb je eerder een foutje gemaakt, dan kom je jezelf daar tegen.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8430.jpg" alt="Carla" loading="lazy" decoding="async"><figcaption><strong>Carla</strong><span>Bank constructiewerker · 28 jaar bij Van Veen</span><q>Er gaat nu veel automatisch, maar lassen blijft handwerk.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8481.jpg" alt="Wout" loading="lazy" decoding="async"><figcaption><strong>Wout</strong><span>Bank constructiewerker · 38 jaar bij Van Veen</span><q>Een van de mooiste dingen die ik gemaakt heb, zijn de betaalkiosken bij het Openluchtmuseum. Daar zat echt alles in.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8516.jpg" alt="Mehdi" loading="lazy" decoding="async"><figcaption><strong>Mehdi</strong><span>Bank constructiewerker · een half jaar bij Van Veen</span><q>Hier krijg je een hele order en die maak je van A tot Z. Dat vind ik geweldig.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8569.jpg" alt="Laurena" loading="lazy" decoding="async"><figcaption><strong>Laurena</strong><span>Werkvoorbereider en tekenaar · recent begonnen bij Van Veen</span><q>Het is hier best druk, maar die druk voel je niet. Het is echt fijn om hier te werken.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8577.jpg" alt="Wilco" loading="lazy" decoding="async"><figcaption><strong>Wilco</strong><span>Hoofd binnendienst · 15 jaar bij Van Veen</span><q>Iedereen helpt elkaar. Er is geen strijd, iedereen is gelijk.</q></figcaption></figure><figure class="oo-p"><img src="assets/img/vv-8744.jpg" alt="Gerbert" loading="lazy" decoding="async"><figcaption><strong>Gerbert</strong><span>Directeur · sinds 2000 aan het roer</span><q>Ik ben directeur van dit prachtige bedrijf, en dat blijft mooi.</q></figcaption></figure></div>
+  <div class="oo-nav"><button type="button" data-prev aria-label="Vorige collega's"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button><button type="button" data-next aria-label="Volgende collega's"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><span>Klik of swipe om iedereen te zien</span></div>
 </div></section>
-<section class="sec ls-pros"><div class="wrap">
-  <div class="sec-head"><p class="kicker">Wat je kunt verwachten</p><h2>Werken bij een familiebedrijf</h2></div>
-  <ul class="why-grid"><li data-reveal><span class="step-ico"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Elke opdracht is anders</h3><p>Vandaag een rvs-kast, morgen een onderstel of een museumpoort. Geen lopende band.</p></li><li data-reveal><span class="step-ico"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Een modern machinepark</h3><p>Lasersnijder, CNC-kantbanken, ponsmachine en walsen in onze eigen hal.</p></li><li data-reveal><span class="step-ico"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Van tekening tot product</h3><p>Je krijgt een hele order en maakt die van A tot Z. Je ziet wat je gemaakt hebt.</p></li><li data-reveal><span class="step-ico"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Arbeidsvoorwaarden</h3><p>[Aan te vullen door Van Veen: salaris, uren, opleiding, extra's]</p></li></ul>
+<section class="oo-quote"><div class="wrap">
+  <span aria-hidden="true">&ldquo;</span>
+  <blockquote>"Iedereen helpt elkaar. Er is geen strijd, iedereen is gelijk."<cite><strong>Wilco</strong>, hoofd binnendienst, 15 jaar bij Van Veen</cite></blockquote>
 </div></section>
-<section class="sec vac" id="vacatures"><div class="wrap">
-  <div class="sec-head"><p class="kicker">Vacatures</p><h2>Openstaande vacatures</h2></div>
-  <ul class="vac-list">
-    <li><div><h3>Allround medewerker financiële administratie</h3><p>Kantoor · Deventer</p></div><a class="btn btn-dark" href="https://www.vanveenmetalproducts.nl/vacatures/allround-medewerker-financiele-administratie/">Bekijk vacature <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-    <li><div><h3>Open sollicitatie</h3><p>Werkplaats of kantoor · Constructiebankwerker, kantbankoperator, lasser of BBL-leerling</p></div><a class="btn btn-dark" href="mailto:info@vanveenmetalproducts.nl?subject=Open%20sollicitatie">Stuur een bericht <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-  </ul>
+<section class="oo-sec"><div class="wrap">
+  <h2 class="oo-h2">Wat je bij ons kunt verwachten</h2>
+  <ul class="oo-exp"><li><h3>Elke opdracht anders</h3><p>Maatwerk in staal, aluminium, rvs, koper en zink. Van prototype tot serie.</p></li><li><h3>Modern machinepark</h3><p>Lasersnijden, kanten, ponsen, lassen en walsen, allemaal in onze eigen hal.</p></li><li><h3>Van tekening tot plaatsing</h3><p>Je ziet waar je werk terechtkomt, en je denkt mee over hoe het beter kan.</p></li><li><h3>[Arbeidsvoorwaarden]</h3><p>[Bijvoorbeeld werktijden, cao, opleiding en doorgroeien. In te vullen met Gerbert]</p></li></ul>
 </div></section>
-<section class="sec sec-cta"><div class="wrap cta-in">
-  <div><h2>Even kennismaken? Geen motivatiebrief nodig.</h2><p>Bel of mail ons gewoon. Dan spreken we af in de hal en laten we je zien hoe het hier gaat.</p></div>
-  <div class="cta-btns"><a href="tel:+31570202396" class="btn btn-dark"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Bel 0570 202 396</a><a href="mailto:info@vanveenmetalproducts.nl?subject=Kennismaken" class="btn btn-outline-dark"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Mail ons</a></div>
+<section class="oo-sec oo-dark" id="vacatures"><div class="wrap">
+  <h2 class="oo-h2">Vacatures</h2>
+  <ul class="oo-vac"><li><strong>[Constructiebankwerker]</strong><span>[Fulltime · Deventer]</span><a href="contact-a3.html">Bekijk vacature</a></li><li><strong>[Kantbankoperator]</strong><span>[Fulltime · Deventer]</span><a href="contact-a3.html">Bekijk vacature</a></li></ul>
+  <p class="oo-muted">Staat jouw vak er niet tussen? Kom gerust een keer langs voor koffie. We maken graag kennis.</p>
+</div></section>
+<section class="oo-visit"><div class="wrap oo-visit-in oo-visit--row">
+  <div><h2>Even kennismaken?</h2><p>Geen motivatiebrief nodig. Stuur een appje of bel, en kom een keer kijken in de hal.</p></div>
+  <div class="oo-btns"><a href="tel:+31570202396" class="btn btn-dark" title="WhatsApp-nummer volgt">Stuur een appje</a><a href="tel:+31570202396" class="btn btn-outline-dark">Bel 0570 202 396</a></div>
 </div></section>
 </main>
 
@@ -561,6 +638,6 @@ html,body{overflow-x:clip}
   <div><h3>Wat we doen</h3><p><a href="lasersnijden-a3.html">Lasersnijden</a><br><a href="kanten-zetten-a3.html">Kanten en zetten</a><br><a href="lassen-a3.html">Lassen</a><br><a href="ponsen-a3.html">Ponsen</a><br><a href="walsen-a3.html">Walsen</a><br><a href="boren-tappen-draadsnijden-a3.html">Boren, tappen, draadsnijden</a><br><a href="ontwerp-prototyping-a3.html">Ontwerp en prototyping</a></p></div>
   <div><h3>Van Veen</h3><p><a href="over-ons-a3.html">Over ons</a><br><a href="werken-bij-a3.html">Werken bij</a><br><a href="contact-a3.html">Contact</a><br><a href="offerte-a3.html">Offerte aanvragen</a></p></div>
 </div><div class="wrap ftr-bottom"><span>&copy; 2026 Van Veen Metal Products</span><span>Ontwerpvoorstel, nog niet live</span></div></footer>
-<script src="assets/koopblok.js?v=1796663271" defer></script>
+<script src="assets/koopblok.js?v=1796663827" defer></script>
 </body>
 </html>

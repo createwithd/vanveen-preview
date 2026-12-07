@@ -107,3 +107,20 @@ document.querySelectorAll('[data-yt]').forEach(function (box) {
     box.appendChild(f);
   });
 });
+
+/* Keuzechips op dienstpagina: keuze zichtbaar, meegeven aan offerteknop */
+document.querySelectorAll('[data-chips]').forEach(function (box) {
+  var cta = box.querySelector('[data-chips-cta]');
+  var base = cta ? cta.getAttribute('href') : '';
+  box.querySelectorAll('[data-chip]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      box.querySelectorAll('[data-chip="' + b.dataset.chip + '"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      if (cta) {
+        var q = [];
+        box.querySelectorAll('[data-chip][aria-pressed=true]').forEach(function (x) { q.push(x.dataset.chip + '=' + encodeURIComponent(x.textContent.trim())); });
+        cta.setAttribute('href', base + '?dienst=lasersnijden&' + q.join('&'));
+      }
+    });
+  });
+});

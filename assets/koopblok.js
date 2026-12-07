@@ -1,0 +1,109 @@
+/* Maatwerk-koopblok: kiezen -> foto en samenvatting wisselen mee -> stap 2 gegevens -> bedankt (demo, verstuurt niets) */
+document.querySelectorAll('[data-kb]').forEach(function (kb) {
+  var state = {};
+  var main = kb.querySelector('[data-kb-img]');
+  var cap = kb.querySelector('[data-kb-cap]');
+  var summary = kb.querySelector('[data-kb-summary]');
+  var nextBtn = kb.querySelector('[data-kb-next]');
+  var bar = kb.querySelector('[data-kb-bar]');
+  var stepLbl = kb.querySelector('[data-kb-step]');
+  var groups = Array.from(new Set(Array.from(kb.querySelectorAll('.kb-opt')).map(function (b) { return b.dataset.group; })));
+
+  function swap(src, caption) {
+    if (!main || !src) return;
+    main.classList.add('is-swapping');
+    var img = new Image();
+    img.onload = function () {
+      main.src = src;
+      if (cap && caption) cap.textContent = caption;
+      requestAnimationFrame(function () { main.classList.remove('is-swapping'); });
+    };
+    img.src = src;
+    kb.querySelectorAll('[data-kb-thumb]').forEach(function (t) { t.classList.toggle('is-active', t.dataset.src === src); });
+  }
+
+  function render() {
+    var done = groups.filter(function (g) { return state[g]; }).length;
+    if (bar) bar.style.setProperty('--p', Math.round((done / groups.length) * 50) + '%');
+    if (summary) {
+      var parts = groups.map(function (g) { return state[g]; }).filter(Boolean);
+      summary.textContent = parts.length ? parts.join(' · ') : 'Nog niets gekozen';
+    }
+    if (nextBtn) nextBtn.disabled = !state[groups[0]];
+  }
+
+  kb.querySelectorAll('.kb-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.dataset.group;
+      kb.querySelectorAll('.kb-opt[data-group="' + g + '"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      state[g] = btn.dataset.label || btn.textContent.trim();
+      if (btn.dataset.img) swap(btn.dataset.img, btn.dataset.cap);
+      render();
+    });
+  });
+
+  kb.querySelectorAll('[data-kb-thumb]').forEach(function (t) {
+    t.addEventListener('click', function () { swap(t.dataset.src, t.dataset.cap); });
+  });
+
+  function go(step) {
+    kb.querySelectorAll('[data-kb-panel]').forEach(function (p) { p.hidden = p.dataset.kbPanel !== String(step); });
+    if (stepLbl) stepLbl.textContent = step > 2 ? 2 : step;
+    if (bar) bar.style.setProperty('--p', step === 1 ? '50%' : '100%');
+    if (step === 1) render();
+    var first = kb.querySelector('[data-kb-panel="' + step + '"] input, [data-kb-panel="' + step + '"] h3');
+    if (first && step !== 1) first.focus({ preventScroll: true });
+  }
+  if (nextBtn) nextBtn.addEventListener('click', function () { go(2); });
+  kb.querySelectorAll('[data-kb-back]').forEach(function (b) { b.addEventListener('click', function () { go(1); }); });
+  var form = kb.querySelector('form');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    go(3);
+  });
+  var file = kb.querySelector('input[type=file]');
+  var fileLbl = kb.querySelector('[data-kb-file]');
+  if (file && fileLbl) file.addEventListener('change', function () {
+    fileLbl.textContent = file.files.length ? file.files[0].name : 'Tekening, schets of foto toevoegen';
+  });
+  render();
+});
+
+/* Kleine reveal bij scrollen, uit bij reduced motion */
+(function () {
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function (e) { e.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+/* Mobiel menu */
+document.querySelectorAll('[data-menu-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var open = document.body.classList.toggle('menu-open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+
+/* YouTube pas laden na klik (sneller en privacyvriendelijker) */
+document.querySelectorAll('[data-yt]').forEach(function (box) {
+  var btn = box.querySelector('.yt-play');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
+    f.title = 'Bedrijfsvideo Van Veen Metal Products';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    box.innerHTML = '';
+    box.appendChild(f);
+  });
+});

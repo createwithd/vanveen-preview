@@ -119,8 +119,19 @@ document.querySelectorAll('[data-chips]').forEach(function (box) {
       if (cta) {
         var q = [];
         box.querySelectorAll('[data-chip][aria-pressed=true]').forEach(function (x) { q.push(x.dataset.chip + '=' + encodeURIComponent(x.textContent.trim())); });
-        cta.setAttribute('href', base + '?dienst=lasersnijden&' + q.join('&'));
+        cta.setAttribute('href', base + '?dienst=' + (cta.dataset.dienst || '') + '&' + q.join('&'));
       }
     });
+  });
+});
+
+/* Contactformulier (demo, verstuurt niets) */
+document.querySelectorAll('[data-ct]').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    var done = f.querySelector('.ct-done');
+    if (done) done.hidden = false;
+    f.querySelector('button[type=submit]').disabled = true;
   });
 });
